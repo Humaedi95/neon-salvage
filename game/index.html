@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON SALVAGE — a salvage-skiff arcade game</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #04060f;
+    height: 100%;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  #wrap {
+    position: relative;
+    line-height: 0;
+  }
+  canvas {
+    display: block;
+    width: min(1280px, 100vw);
+    height: auto;
+    max-height: 100vh;
+    background: #070a1a;
+    cursor: crosshair;
+    image-rendering: auto;
+  }
+  #hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -28px;
+    text-align: center;
+    color: #5b7a99;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hint">NEON SALVAGE — WASD / arrows to steer, mouse to aim, click or Space to fire, P to pause, M to mute</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
