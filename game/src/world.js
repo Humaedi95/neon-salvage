@@ -188,7 +188,10 @@ export function createWorld(seed) {
     burst(core.x, core.y, '#ff5df2', 14, 170);
     addFloater(core.x, core.y - 18, `+${gained}`, '#ff8df7');
     events.push({ type: 'pickup', combo: state.combo });
-    if (state.cores.length === 0) {
+    // Every core is flagged taken before the list is filtered below, so the
+    // wave is clear when no core is left untaken — not when the list is
+    // already empty (it never is at this point).
+    if (state.cores.every((c) => c.taken)) {
       state.mode = 'waveclear';
       state.waveTimer = WAVE.bannerSeconds;
       events.push({ type: 'waveclear' });
